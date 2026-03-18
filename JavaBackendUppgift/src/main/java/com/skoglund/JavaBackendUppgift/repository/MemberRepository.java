@@ -8,5 +8,4 @@ import java.time.LocalDate;
 
 @Repository
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    Long findByEmail(String email);
 }
