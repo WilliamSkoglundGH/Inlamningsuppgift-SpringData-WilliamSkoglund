@@ -23,8 +23,6 @@ public class AdminMemberController {
         this.memberService = memberService;
     }
 
-    //Alla dessa metoder ska säkras för admin i min securityconfig klass
-    //kanske retunera storleken av samlingen(alltså listan) (använda pagination)
     @GetMapping
     public ResponseEntity<List<MemberDtoAdmin>> listAllMembers(){
         return ResponseEntity.ok()

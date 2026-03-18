@@ -1,15 +1,20 @@
 package com.skoglund.JavaBackendUppgift.service;
 
 import com.skoglund.JavaBackendUppgift.dto.*;
+import com.skoglund.JavaBackendUppgift.entity.AppUser;
 import com.skoglund.JavaBackendUppgift.entity.Member;
 import com.skoglund.JavaBackendUppgift.exception.MemberNotFoundException;
 import com.skoglund.JavaBackendUppgift.exception.TryingToUpdateOtherUserException;
 import com.skoglund.JavaBackendUppgift.mapper.MemberMapper;
+import com.skoglund.JavaBackendUppgift.repository.AppUserRepository;
 import com.skoglund.JavaBackendUppgift.repository.MemberRepository;
 import org.springframework.boot.actuate.endpoint.SecurityContext;
 import org.springframework.boot.autoconfigure.neo4j.Neo4jProperties;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,9 +26,14 @@ import java.util.List;
 public class MemberServiceImpl implements MemberService {
 
     private MemberRepository memberRepository;
+    private AppUserRepository appUserRepository;
+    private PasswordEncoder passwordEncoder;
 
-    public MemberServiceImpl(MemberRepository memberRepository){
+    public MemberServiceImpl(MemberRepository memberRepository, AppUserRepository appUserRepository,
+                             PasswordEncoder passwordEncoder){
         this.memberRepository = memberRepository;
+        this.appUserRepository = appUserRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     //ALLA ADMIN METODER SKA SÄKRAS MED METHOD SECURITY FÖR ATT SÄKERSTÄLLA ATT DESSA INTE KAN
@@ -60,9 +70,10 @@ public class MemberServiceImpl implements MemberService {
                         .orElseThrow(() -> new MemberNotFoundException(id));
 
         String userName = SecurityContextHolder.getContext().getAuthentication().getName();
-        Long loggedInMemberId = memberRepository.findByEmail(userName);
+        AppUser loggedInMember = appUserRepository.findByUsername(userName)
+                .orElseThrow(() -> new AccessDeniedException("Ingen ägare kopplad"));
 
-        if(id.equals(loggedInMemberId)){
+        if(id.equals(loggedInMember.getMember().getId())){
             MemberMapper.applyUpdatePut(member, memberDto);
             Member saved = memberRepository.save(member);
             return MemberMapper.toDto(saved);
@@ -98,6 +109,14 @@ public class MemberServiceImpl implements MemberService {
     public MemberDtoAdmin addMember(CreateMemberDtoAdmin newMember) {
         Member member = MemberMapper.fromCreateMember(newMember);
         Member saved = memberRepository.save(member);
+
+        AppUser appUser = new AppUser(
+                newMember.username(),
+                passwordEncoder.encode(newMember.password()),
+                saved
+        );
+        appUserRepository.save(appUser);
+
         return MemberMapper.toDtoAdmin(saved);
     }
 
@@ -108,6 +127,7 @@ public class MemberServiceImpl implements MemberService {
         if(!memberRepository.existsById(id)){
             throw new MemberNotFoundException(id);
         }
+        appUserRepository.deleteByMemberId(id);
         memberRepository.deleteById(id);
     }
 }

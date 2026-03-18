@@ -12,6 +12,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.nio.file.AccessDeniedException;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -52,6 +54,16 @@ public class GlobalExceptionHandler {
                 "Bad Request", "Födelsedatumet finns redan registrerat i registret",
                 r.getRequestURI());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(TryingToUpdateOtherUserException.class)
+    public ResponseEntity<ApiErrorResponse> handleTryingToUpdateOtherUser(TryingToUpdateOtherUserException ex,
+                                                                          HttpServletRequest r){
+        ApiErrorResponse apiErrorResponse = new ApiErrorResponse(HttpStatus.FORBIDDEN.value(),
+                "Access denied", "Du får endast uppdatera dina egna uppgifter",
+                r.getRequestURI());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(apiErrorResponse);
     }
 }
