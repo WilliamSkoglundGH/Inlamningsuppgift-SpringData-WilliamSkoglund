@@ -1,9 +1,13 @@
 package com.skoglund.JavaBackendUppgift.util;
 
 import com.skoglund.JavaBackendUppgift.entity.Address;
+import com.skoglund.JavaBackendUppgift.entity.AppUser;
 import com.skoglund.JavaBackendUppgift.entity.Member;
+import com.skoglund.JavaBackendUppgift.entity.Role;
+import com.skoglund.JavaBackendUppgift.repository.AppUserRepository;
 import com.skoglund.JavaBackendUppgift.repository.MemberRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -12,9 +16,14 @@ import java.time.LocalDate;
 public class DummyData implements CommandLineRunner {
 
     private final MemberRepository memberRepository;
+    private final AppUserRepository appUserRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public DummyData(MemberRepository memberRepository){
+    public DummyData(MemberRepository memberRepository, AppUserRepository appUserRepository,
+                     PasswordEncoder passwordEncoder){
         this.memberRepository = memberRepository;
+        this.appUserRepository = appUserRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -43,5 +52,19 @@ public class DummyData implements CommandLineRunner {
         memberRepository.save(member4);
         memberRepository.save(member5);
 
+        AppUser appUser1 = new AppUser("Wille123", passwordEncoder.encode("password"), member1);
+        AppUser appUser2 = new AppUser("David123", passwordEncoder.encode("password"), member2);
+        AppUser appUser3 = new AppUser("Josefine123", passwordEncoder.encode("password"), member3);
+        AppUser appUser4 = new AppUser("Anna123", passwordEncoder.encode("password"), member4);
+        AppUser appUser5 = new AppUser("Ingrid123", passwordEncoder.encode("password"), member5);
+
+        AppUser admin = new AppUser("Admin", passwordEncoder.encode("password"), Role.ADMIN);
+
+        appUserRepository.save(appUser1);
+        appUserRepository.save(appUser2);
+        appUserRepository.save(appUser3);
+        appUserRepository.save(appUser4);
+        appUserRepository.save(appUser5);
+        appUserRepository.save(admin);
     }
 }

@@ -12,6 +12,8 @@ public record CreateMemberDtoAdmin(
         @NotNull @Valid AddressDto addressDto,
         @NotBlank @Email @Size(max = 100) String email,
         @NotBlank @Size(max = 20) @Pattern(regexp = "^[0-9+\\- ]+$") String phone,
-        @NotNull LocalDate dateOfBirth
+        @NotNull LocalDate dateOfBirth,
+        @NotBlank @Size(max = 70) String username,
+        @NotBlank @Size(max = 60) String password
         ) {
 }
