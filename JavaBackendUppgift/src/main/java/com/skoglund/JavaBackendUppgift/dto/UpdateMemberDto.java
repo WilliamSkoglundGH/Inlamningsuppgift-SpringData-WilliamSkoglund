@@ -1,9 +1,10 @@
 package com.skoglund.JavaBackendUppgift.dto;
 
-import com.skoglund.JavaBackendUppgift.entity.Address;
 import jakarta.annotation.Nullable;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 

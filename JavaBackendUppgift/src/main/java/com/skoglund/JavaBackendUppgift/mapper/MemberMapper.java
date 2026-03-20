@@ -5,10 +5,10 @@ import com.skoglund.JavaBackendUppgift.entity.Member;
 
 public final class MemberMapper {
 
-    private MemberMapper(){
+    private MemberMapper() {
     }
 
-    public static MemberDto toDto(Member member){
+    public static MemberDto toDto(Member member) {
         return new MemberDto(
                 member.getFirstName(),
                 member.getLastName(),
@@ -18,7 +18,7 @@ public final class MemberMapper {
         );
     }
 
-    public static MemberDtoAdmin toDtoAdmin(Member member){
+    public static MemberDtoAdmin toDtoAdmin(Member member) {
         return new MemberDtoAdmin(
                 member.getId(),
                 member.getFirstName(),
@@ -30,7 +30,7 @@ public final class MemberMapper {
         );
     }
 
-    public static Member fromCreateMember(CreateMemberDtoAdmin member){
+    public static Member fromCreateMember(CreateMemberDtoAdmin member) {
         return new Member(
                 member.firstName(),
                 member.lastName(),
@@ -41,7 +41,7 @@ public final class MemberMapper {
         );
     }
 
-    public static void applyUpdatePut(Member member, ReplaceMemberDto updateMember){
+    public static void applyUpdatePut(Member member, ReplaceMemberDto updateMember) {
         member.setFirstName(updateMember.firstName());
         member.setLastName(updateMember.lastName());
         member.setAdress(AddressMapper.toAdress(updateMember.addressDto()));
@@ -50,23 +50,23 @@ public final class MemberMapper {
         member.setDateOfBirth(updateMember.dateOfBirth());
     }
 
-    public static void applyUpdatePatch(Member member, UpdateMemberDto updateMemberDto){
-        if(updateMemberDto.firstName() != null && !updateMemberDto.firstName().isBlank()){
+    public static void applyUpdatePatch(Member member, UpdateMemberDto updateMemberDto) {
+        if (updateMemberDto.firstName() != null && !updateMemberDto.firstName().isBlank()) {
             member.setFirstName(updateMemberDto.firstName());
         }
-        if(updateMemberDto.lastName() != null && !updateMemberDto.lastName().isBlank()){
+        if (updateMemberDto.lastName() != null && !updateMemberDto.lastName().isBlank()) {
             member.setLastName(updateMemberDto.lastName());
         }
-        if(updateMemberDto.addressDto() != null){
+        if (updateMemberDto.addressDto() != null) {
             member.setAdress(AddressMapper.toAdress(updateMemberDto.addressDto()));
         }
-        if(updateMemberDto.email() != null && !updateMemberDto.email().isBlank()){
+        if (updateMemberDto.email() != null && !updateMemberDto.email().isBlank()) {
             member.setEmail(updateMemberDto.email());
         }
-        if(updateMemberDto.phone() != null && !updateMemberDto.phone().isBlank()){
+        if (updateMemberDto.phone() != null && !updateMemberDto.phone().isBlank()) {
             member.setPhone(updateMemberDto.phone());
         }
-        if(updateMemberDto.dateOfBirth() != null){
+        if (updateMemberDto.dateOfBirth() != null) {
             member.setDateOfBirth(updateMemberDto.dateOfBirth());
         }
     }

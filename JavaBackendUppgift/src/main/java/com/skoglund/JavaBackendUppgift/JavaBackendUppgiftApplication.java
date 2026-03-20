@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class JavaBackendUppgiftApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(JavaBackendUppgiftApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(JavaBackendUppgiftApplication.class, args);
+    }
 
 }

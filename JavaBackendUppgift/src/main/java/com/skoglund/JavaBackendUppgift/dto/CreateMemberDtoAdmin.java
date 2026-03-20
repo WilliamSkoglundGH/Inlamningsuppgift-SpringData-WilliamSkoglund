@@ -1,6 +1,5 @@
 package com.skoglund.JavaBackendUppgift.dto;
 
-import com.skoglund.JavaBackendUppgift.entity.Address;
 import jakarta.annotation.Nullable;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -16,5 +15,5 @@ public record CreateMemberDtoAdmin(
         @NotNull LocalDate dateOfBirth,
         @NotBlank @Size(max = 70) String username,
         @NotBlank @Size(max = 60) String password
-        ) {
+) {
 }

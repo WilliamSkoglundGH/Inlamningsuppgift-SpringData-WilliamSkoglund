@@ -9,7 +9,7 @@ public class ApiErrorResponse {
     private String message;
     private String path;
 
-    public ApiErrorResponse(int status, String error, String message, String path){
+    public ApiErrorResponse(int status, String error, String message, String path) {
         this.timeStamp = LocalDateTime.now().toString();
         this.status = status;
         this.error = error;

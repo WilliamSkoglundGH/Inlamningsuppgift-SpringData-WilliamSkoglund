@@ -20,7 +20,7 @@ public class DummyData implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
 
     public DummyData(MemberRepository memberRepository, AppUserRepository appUserRepository,
-                     PasswordEncoder passwordEncoder){
+                     PasswordEncoder passwordEncoder) {
         this.memberRepository = memberRepository;
         this.appUserRepository = appUserRepository;
         this.passwordEncoder = passwordEncoder;

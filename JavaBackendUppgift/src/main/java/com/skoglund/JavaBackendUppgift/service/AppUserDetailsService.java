@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 public class AppUserDetailsService implements UserDetailsService {
     private AppUserRepository appUserRepository;
 
-    public AppUserDetailsService(AppUserRepository appUserRepository){
+    public AppUserDetailsService(AppUserRepository appUserRepository) {
         this.appUserRepository = appUserRepository;
     }
 

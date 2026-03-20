@@ -19,25 +19,25 @@ public class AdminMemberController {
 
     private MemberService memberService;
 
-    public AdminMemberController(MemberService memberService){
+    public AdminMemberController(MemberService memberService) {
         this.memberService = memberService;
     }
 
     @GetMapping
-    public ResponseEntity<List<MemberDtoAdmin>> listAllMembers(){
+    public ResponseEntity<List<MemberDtoAdmin>> listAllMembers() {
         return ResponseEntity.ok()
                 .body(memberService.getAllMembersAdmin());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MemberDtoAdmin> getMember(@PathVariable Long id){
+    public ResponseEntity<MemberDtoAdmin> getMember(@PathVariable Long id) {
         return ResponseEntity.ok()
                 .body(memberService.getMember(id));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<MemberDtoAdmin> replaceMember(@PathVariable Long id,
-                                                        @RequestBody @Valid ReplaceMemberDto memberRDto){
+                                                        @RequestBody @Valid ReplaceMemberDto memberRDto) {
         return ResponseEntity.ok()
                 .body(memberService.replaceMemberAdmin(id, memberRDto));
 
@@ -45,13 +45,13 @@ public class AdminMemberController {
 
     @PatchMapping("/{id}")
     public ResponseEntity<MemberDtoAdmin> updateMember(@PathVariable Long id,
-                                                       @RequestBody @Valid UpdateMemberDto memberUDto){
+                                                       @RequestBody @Valid UpdateMemberDto memberUDto) {
         return ResponseEntity.ok()
                 .body(memberService.updateMember(id, memberUDto));
     }
 
     @PostMapping
-    public ResponseEntity<MemberDtoAdmin> createMember(@RequestBody @Valid CreateMemberDtoAdmin memberCDto){
+    public ResponseEntity<MemberDtoAdmin> createMember(@RequestBody @Valid CreateMemberDtoAdmin memberCDto) {
         MemberDtoAdmin saved = memberService.addMember(memberCDto);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(saved.id()).toUri();
@@ -59,7 +59,7 @@ public class AdminMemberController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteMember(@PathVariable Long id){
+    public ResponseEntity<Void> deleteMember(@PathVariable Long id) {
         memberService.deleteMember(id);
         return ResponseEntity.noContent().build();
     }

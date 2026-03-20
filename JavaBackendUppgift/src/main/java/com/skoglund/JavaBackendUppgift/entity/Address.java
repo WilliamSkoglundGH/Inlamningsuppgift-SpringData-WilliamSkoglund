@@ -19,10 +19,10 @@ public class Address {
     @Column(nullable = false, length = 50)
     private String city;
 
-    protected Address(){
+    protected Address() {
     }
 
-    public Address(String street, String postalCode, String city){
+    public Address(String street, String postalCode, String city) {
         this.street = street;
         this.postalCode = postalCode;
         this.city = city;

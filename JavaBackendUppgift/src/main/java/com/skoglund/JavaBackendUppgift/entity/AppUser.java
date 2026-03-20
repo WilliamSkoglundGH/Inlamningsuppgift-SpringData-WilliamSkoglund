@@ -27,16 +27,17 @@ public class AppUser {
     )
     private Member member;
 
-    protected AppUser(){}
+    protected AppUser() {
+    }
 
-    public AppUser(String username, String password, Member member){
+    public AppUser(String username, String password, Member member) {
         this.username = username;
         this.password = password;
         this.role = Role.USER;
         this.member = member;
     }
 
-    public AppUser(String username, String password, Role role){
+    public AppUser(String username, String password, Role role) {
         this.username = username;
         this.password = password;
         this.role = role;

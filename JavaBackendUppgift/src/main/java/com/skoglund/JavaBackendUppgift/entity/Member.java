@@ -35,11 +35,11 @@ public class Member {
     @Column(name = "date_of_birth", unique = true, nullable = false)
     private LocalDate dateOfBirth;
 
-    protected Member(){
+    protected Member() {
     }
 
     public Member(String firstName, String lastName, Address adress, String email, String phone,
-                  LocalDate dateOfBirth){
+                  LocalDate dateOfBirth) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.adress = adress;

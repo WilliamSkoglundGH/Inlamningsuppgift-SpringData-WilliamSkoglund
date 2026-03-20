@@ -1,6 +1,5 @@
 package com.skoglund.JavaBackendUppgift.dto;
 
-import com.skoglund.JavaBackendUppgift.entity.Address;
 
 import java.time.LocalDate;
 

@@ -8,18 +8,13 @@ import com.skoglund.JavaBackendUppgift.exception.TryingToUpdateOtherUserExceptio
 import com.skoglund.JavaBackendUppgift.mapper.MemberMapper;
 import com.skoglund.JavaBackendUppgift.repository.AppUserRepository;
 import com.skoglund.JavaBackendUppgift.repository.MemberRepository;
-import org.springframework.boot.actuate.endpoint.SecurityContext;
-import org.springframework.boot.autoconfigure.neo4j.Neo4jProperties;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.security.auth.login.LoginContext;
-import java.net.Authenticator;
 import java.util.List;
 
 @Service
@@ -30,14 +25,11 @@ public class MemberServiceImpl implements MemberService {
     private PasswordEncoder passwordEncoder;
 
     public MemberServiceImpl(MemberRepository memberRepository, AppUserRepository appUserRepository,
-                             PasswordEncoder passwordEncoder){
+                             PasswordEncoder passwordEncoder) {
         this.memberRepository = memberRepository;
         this.appUserRepository = appUserRepository;
         this.passwordEncoder = passwordEncoder;
     }
-
-    //ALLA ADMIN METODER SKA SÄKRAS MED METHOD SECURITY FÖR ATT SÄKERSTÄLLA ATT DESSA INTE KAN
-    //RÅKA ANVÄNDAS I MEMBERCONTROLLEN
 
     @Override
     @Transactional(readOnly = true)
@@ -67,13 +59,13 @@ public class MemberServiceImpl implements MemberService {
     @Transactional
     public MemberDto replaceMember(Long id, ReplaceMemberDto memberDto) {
         Member member = memberRepository.findById(id)
-                        .orElseThrow(() -> new MemberNotFoundException(id));
+                .orElseThrow(() -> new MemberNotFoundException(id));
 
         String userName = SecurityContextHolder.getContext().getAuthentication().getName();
         AppUser loggedInMember = appUserRepository.findByUsername(userName)
                 .orElseThrow(() -> new AccessDeniedException("Ingen ägare kopplad"));
 
-        if(id.equals(loggedInMember.getMember().getId())){
+        if (id.equals(loggedInMember.getMember().getId())) {
             MemberMapper.applyUpdatePut(member, memberDto);
             Member saved = memberRepository.save(member);
             return MemberMapper.toDto(saved);
@@ -124,7 +116,7 @@ public class MemberServiceImpl implements MemberService {
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteMember(Long id) {
-        if(!memberRepository.existsById(id)){
+        if (!memberRepository.existsById(id)) {
             throw new MemberNotFoundException(id);
         }
         appUserRepository.deleteByMemberId(id);

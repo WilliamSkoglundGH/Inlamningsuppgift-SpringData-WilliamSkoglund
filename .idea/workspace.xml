@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e63eee09-a0f6-4f7d-a426-8baceab425cf" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/JavaBackendUppgift.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/controller/MemberController.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/controller/MemberController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/AddressDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/AddressDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/CreateMemberDtoAdmin.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/CreateMemberDtoAdmin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/MemberDtoAdmin.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/MemberDtoAdmin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/ReplaceMemberDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/ReplaceMemberDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/UpdateMemberDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/dto/UpdateMemberDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/repository/AppUserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/repository/AppUserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/repository/MemberRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/repository/MemberRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/service/MemberService.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/service/MemberService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/service/MemberServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/JavaBackendUppgift/src/main/java/com/skoglund/JavaBackendUppgift/service/MemberServiceImpl.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3B8Iw0CI2B77TyFYib4bviEV2Qq" />
+  <component name="ProjectViewState">
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.JavaBackendUppgiftApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e63eee09-a0f6-4f7d-a426-8baceab425cf" name="Changes" comment="" />
+      <created>1773864506219</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773864506219</updated>
+    </task>
+    <servers />
+  </component>
+</project>

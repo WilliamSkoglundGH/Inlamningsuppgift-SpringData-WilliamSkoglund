@@ -5,10 +5,10 @@ import com.skoglund.JavaBackendUppgift.entity.Address;
 
 public final class AddressMapper {
 
-    private AddressMapper(){
+    private AddressMapper() {
     }
 
-    public static AddressDto toDto(Address address){
+    public static AddressDto toDto(Address address) {
         return new AddressDto(
                 address.getStreet(),
                 address.getPostalCode(),
@@ -16,7 +16,7 @@ public final class AddressMapper {
         );
     }
 
-    public static Address toAdress(AddressDto addressDto){
+    public static Address toAdress(AddressDto addressDto) {
         return new Address(
                 addressDto.street(),
                 addressDto.postalCode(),
